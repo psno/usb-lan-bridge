@@ -4,7 +4,7 @@ title Hermes USB Bridge - Hotspot / Tailscale
 setlocal
 set KIT=%~dp0
 set TOKEN=CHANGE_ME_INTERNAL_TOKEN
-set /p ARCH=Enter Arch IP (hotspot gateway e.g. 192.168.137.1 or CONTROLLER_HOST): 
+set /p ARCH=Enter Arch IP (hotspot gateway e.g. 192.168.137.1, replace with your controller IP): 
 
 echo ==========================================
 echo Hermes USB Bridge (Win7 / GBK + logs)

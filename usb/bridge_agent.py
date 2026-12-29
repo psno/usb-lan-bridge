@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Hermes USB Bridge - U盘端执行代理（Win7/Win10 通用，Python 3.8+，仅标准库）。
+"""USB LAN Bridge - U盘端执行代理（Win7/Win10 通用，Python 3.8+，仅标准库）。
 
 设计原则：
   1. 所有关键动作写日志到 U 盘 logs/ 目录（UTF-8，ASCII 安全路径），便于事后插回 Win11 诊断。

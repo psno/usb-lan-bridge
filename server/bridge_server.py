@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arch 侧控制桥 v3：多机定向派发 + 日志 + 健康检查。
+"""Linux 控制桥 v3：多机定向派发 + 日志 + 健康检查。
 
 任务可指定 target（agent 的 client_id 或 IP）；不指定时派给最近活跃且
 没有在执行任务的 agent。每个 agent 在 /poll 时上报 client_id、主机名、管理员状态。
@@ -143,5 +143,5 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     srv = http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"hermes-usb-bridge v3 listening on 0.0.0.0:{PORT}", flush=True)
+    print(f"usb-lan-bridge v3 listening on 0.0.0.0:{PORT}", flush=True)
     srv.serve_forever()

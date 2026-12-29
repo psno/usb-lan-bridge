@@ -84,7 +84,7 @@ U 盘 `logs/` 下：`selftest.txt`（自检）、`heartbeat.txt`（实时心跳�
 - **仅限可信内网**：不要把 18080 暴露到公网；token 只是内网隔离手段，不是公网认证。
 - 代理以管理员权限执行 PowerShell——**只插自己信任的 U 盘，只连自己信任的控制机**。
 - 未经授权不得对目标机执行打印、重启或破坏性命令。
-- 示例里的 `CHANGE_ME_INTERNAL_TOKEN`、`CONTROLLER_HOST` 都不是可用配置，首次使用必须替换。
+- **占位符不可直接运行**：`CHANGE_ME_INTERNAL_TOKEN` 与 `CONTROLLER_HOST` 只是占位符，必须通过 `HERMES_USB_BRIDGE_TOKEN` / `HERMES_CONTROLLER_HOST` 或脚本顶部变量填入真实值才能启动。
 
 ## License
 
