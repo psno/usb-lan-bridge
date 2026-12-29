@@ -1,0 +1,8 @@
+# 第三方运行时二进制不进 git（体积约 16MB）
+# 从 Python 官网下载 Python 3.8.10 embed x64 解压到 usb/py38/ 即可
+usb/py38/
+usb/ssh/
+usb/logs/
+__pycache__/
+*.pyc
+.env
