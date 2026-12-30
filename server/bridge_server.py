@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Linux 控制桥 v3：多机定向派发 + 日志 + 健康检查。
+"""通用控制桥 v3（Linux / Android Termux / Windows）：多机定向派发 + 日志 + 健康检查。
 
 任务可指定 target（agent 的 client_id 或 IP）；不指定时派给最近活跃且
 没有在执行任务的 agent。每个 agent 在 /poll 时上报 client_id、主机名、管理员状态。
@@ -14,7 +14,7 @@ import uuid
 
 TOKEN = os.environ.get("HERMES_USB_BRIDGE_TOKEN", "CHANGE_ME_INTERNAL_TOKEN")
 PORT = int(os.environ.get("HERMES_USB_BRIDGE_PORT", "18080"))
-LOGFILE = os.environ.get("HERMES_BRIDGE_LOGFILE", "/var/lib/usb-lan-bridge/events.log")
+LOGFILE = os.environ.get("HERMES_BRIDGE_LOGFILE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "events.log"))
 LOCK = threading.Lock()
 JOBS = {}      # id -> {"done": Event, "result": dict, ...}
 CLIENTS = {}   # ip -> {"seen": ts, "client_id": str, "host": str, "admin": bool, "busy": bool}
@@ -143,5 +143,5 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     srv = http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"usb-lan-bridge v3 listening on 0.0.0.0:{PORT}", flush=True)
+    print(f"usb-lan-bridge v3 listening on 0.0.0.0:{PORT} log={LOGFILE}", flush=True)
     srv.serve_forever()

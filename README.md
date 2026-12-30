@@ -26,6 +26,8 @@ usb/bridge_agent.py           U 盘端执行代理（Python 3.8+，仅标准库�
 usb/START/START_WIN7.bat      Win7 启动器（GBK，先自检）
 usb/START/START_WIN10.bat     Win10 启动器（UTF-8，先自检）
 usb/START/START_HOTSPOT.bat   热点/跨网段手动输入控制机 IP
+usb/START/START_RELAY.bat     通用中继启动器：任意 Win7/10/11 现场机连手机/PC 中继
+phone/start-relay-termux.sh   Android Termux 中继桥启动器（Tailscale 直通）
 usb/START/INSTALL_AUTOSTART_WIN10.bat / .ps1   脱离 U 盘的开机自启安装器
 usb/START/watchdog.py         18081 服务看门狗（可选）
 hermes_ctl.py                 控制机命令行客户端
@@ -62,6 +64,27 @@ curl -H "X-Hermes-Token: <token>" -H "Content-Type: application/json" \
   -d '{"target":"CLIENT_ID_A","command":"Get-Printer","timeout":30}' \
   http://<controller>:18080/exec
 ```
+
+## 手机中继模式（Tailscale ⇄ 现场局域网，通用远修）
+
+修白板、同事电脑、任意不在自己网段的 Windows 机时，不必在对方机器装 Tailscale，也不必在手机上做子网路由：
+
+```
+待修 Windows PC (白板 OPS / 同事电脑 / 打印机宿主)
+   插 U 盘 → START_RELAY.bat，填手机 WiFi IP
+        │ 同一个 WiFi / 局域网
+        ▼
+一加 8T（Termux 跑 bridge_server.py，监听 0.0.0.0:18080）
+        │ Tailscale 直通
+        ▼
+Win11 / WSL2 的 Hermes AI ──/exec──> 手机 Tailscale IP:18080
+```
+
+- **手机端**：`pkg install python` + 登录 Tailscale，然后 `sh phone/start-relay-termux.sh <token>`；脚本会打印手机 LAN IP 与 Tailscale IP。iPhone/iOS 不能做网关，只当聊天入口。
+- **U 盘端**：管理员运行 `usb/START/START_RELAY.bat`，输入上面的手机 LAN IP（会记到 `usb/controller.txt`，下次可复用）。Win7 / Win10 / Win11 通用，不针对白板。
+- **控制端**：`python3 hermes_ctl.py --host <手机TailscaleIP> --token <token> --target <主机名> "hostname"`；先 `--health` 看在线设备。
+- 白板 agent 是**主动轮询拉模式**，所以不需要端口映射、不需要公网、不需要对方开防火墙入站；只要手机 WiFi 能到白板即可。
+- 手机做中继时建议插电并加 Termux wake-lock，避免息屏被系统杀后台。
 
 ## 开机自启（可选，脱离 U 盘）
 
