@@ -50,6 +50,17 @@ $agent = Join-Path $DST 'bridge_agent.py'
 $watchdog = Join-Path $DST 'watchdog.py'
 Copy-Item -LiteralPath (Join-Path $USB 'watchdog.py') -Destination $watchdog -Force -ErrorAction SilentlyContinue
 Write-Log 'copied watchdog.py to C:\HermesPrintService'
+# 系统重装后 C:\HermesPrintService 里的打印服务与 GDI 模块会丢失，导致计划任务空转；
+# 若 U 盘 kit 附带这两个文件，则补齐（不覆盖已有文件，避免破坏线上自定义版本）。
+foreach ($f in @('hermes_print_service.py','hermes_gdi_print.py')) {
+  $src = Join-Path $USB $f
+  $dst = Join-Path $DST $f
+  if ((Test-Path $src) -and -not (Test-Path $dst)) {
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    Write-Log ('restored missing ' + $f + ' from kit')
+  }
+}
+if (-not (Test-Path $svc)) { Write-Log 'WARNING: hermes_print_service.py 缺失，HermesPrintService 无法启动'; }
 
 function Register-HermesTask($name, $argString, $desc) {
   $exist = schtasks /Query /TN $name 2>$null

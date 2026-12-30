@@ -66,10 +66,12 @@ curl -H "X-Hermes-Token: <token>" -H "Content-Type: application/json" \
 ## 开机自启（可选，脱离 U 盘）
 
 在目标机**原生盘**上管理员运行 `usb/START/INSTALL_AUTOSTART_WIN10.bat`：
-- 把 `py38` + `bridge_agent.py` + `watchdog.py` 复制到 `C:\HermesPrintService`
+- 把 `py38` + `bridge_agent.py` + `watchdog.py` 复制到 `C:\HermesPrintService`；若 U 盘 kit 附带 `hermes_print_service.py` / `hermes_gdi_print.py` 且目标机缺失，也会补齐（不覆盖已有版本）
 - 注册三个 SYSTEM / ONSTART / HIGHEST 计划任务：`HermesPrintService`、`HermesBridgeAgent`、`HermesPrintWatchdog`
 - 看门狗每 30 秒检查 `18081/health`，掉线自动拉起（防 ONSTART 偶发竞态）
 - 日志：`C:\HermesPrintService\autostart_install.log`、`watchdog.log`
+
+> **系统重装后**：原生盘 `C:\HermesPrintService` 常被清空而计划任务仍在，会出现 `HermesPrintService` 反复启动失败、看门狗空转。重新插 U 盘跑一次本安装器即可恢复缺失的打印服务与 GDI 模块；注意重装后主机名可能改变，定向派发 `/exec` 时需用新主机名或 IP。
 
 ## 诊断日志
 
